@@ -1,0 +1,535 @@
+:root {
+  --bg-primary: #F7FAFC; /* page background */
+  --bg-secondary: #FFFFFF; /* card backgrounds */
+  --accent-primary: #2563EB; /* blue */
+  --accent-secondary: #06B6D4; /* teal */
+  --text-primary: #0F172A; /* dark text */
+  --text-secondary: #475569; /* muted text */
+  --border-color: #E2E8F0; /* light border */
+  --success: #16A34A;
+  --danger: #DC2626;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  background-image: linear-gradient(180deg, rgba(245,247,250,0.6), rgba(247,250,252,0.6));
+  background-repeat: no-repeat;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+} 
+
+.container {
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 2rem 1.25rem;
+} 
+
+/* Page layout - two column */
+.layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 1.5rem;
+  align-items: start;
+}
+/* Make sidebar slightly wider to allow larger example cards */
+.left-col { }
+.right-col .sidebar { position: sticky; top: 90px; }
+
+/* Responsive fallback: stack columns on small screens */
+@media (max-width: 1000px) {
+  .layout-grid { grid-template-columns: 1fr; }
+} 
+
+/* Examples in sidebar should stack vertically */
+.examples-grid { display: flex; flex-direction: column; gap: 1rem; }
+.example-card textarea { min-height: 140px; }
+
+/* Tips card */
+.tips-card strong { display: block; }
+
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.main-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 3.2rem; /* larger heading */
+  letter-spacing: -0.5px;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+} 
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 1.3rem; /* slightly larger */
+  color: var(--text-secondary);
+} 
+
+.analysis-form {
+  margin: 1rem 0 0 0;
+}
+
+.form-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+  margin-bottom: 2rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+} 
+
+.form-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+}
+
+.result-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15,23,42,0.08);}
+.analysis-form .field-row input[type="text"],
+.analysis-form input[type="text"],
+.analysis-form input[type="email"] {
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: #F8FAFC;
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+/* Ensure no leading icons/paddings — restore the old plain inputs */
+.input-icon { display: none !important; }
+.input-group input { padding-left: 0.9rem; }
+.analysis-form .field-row input[type="text"] { padding-left: 0.9rem; }
+
+textarea {
+  width: 100%;
+  min-height: 250px;
+  padding: 1.1rem;
+  background: #F8FAFC;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem; /* slightly larger textarea font */
+  resize: vertical;
+  margin-bottom: 1.5rem;
+  transition: all 0.18s ease;
+  /* Custom thin scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+} 
+
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 15px rgba(0, 201, 167, 0.1);
+}
+
+/* WebKit scrollbar styling for textarea */
+
+/* -------------------- FORM INPUTS -------------------- */
+.analysis-form .field-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.analysis-form .field-row input[type="text"],
+.analysis-form input[type="text"],
+.analysis-form input[type="email"] {
+  flex: 1;
+  min-width: 0; /* prevent overflow with flexbox */
+  padding: 0.6rem 0.9rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem; /* slightly larger inputs */
+  transition: all 0.2s ease;
+} 
+
+.analysis-form input::placeholder,
+.analysis-form textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Larger "How to Apply" textarea */
+.analysis-form .how-to-apply {
+  min-height: 220px; /* made larger for easier editing */
+  padding: 1rem 1.25rem;
+  resize: vertical;
+  margin-bottom: 1.5rem;
+}
+
+/* Make title wider than company and allow location to span full width */
+.analysis-form .field-row input[name="title"] {
+  flex: 3 1 70%;
+  min-width: 300px; /* prevent it from getting too small */
+}
+.analysis-form .field-row input[name="company"] {
+  flex: 1 1 28%;
+  min-width: 300px;
+}
+.analysis-form .field-row input[name="location"] {
+  flex: 1 1 100%;
+  min-width: 500px; /* wider default for location */
+  max-width: none; /* allow full width */
+  width: 100%;
+}
+
+.analysis-form input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(0, 201, 167, 0.07);
+}
+
+/* Responsive: on narrow screens, stack inputs and make them full width */
+@media (max-width: 768px) {
+  .analysis-form .field-row { flex-direction: column; gap: 0.75rem; }
+  .analysis-form .field-row input[name="title"],
+  .analysis-form .field-row input[name="company"],
+  .analysis-form .field-row input[name="location"] { width: 100%; min-width: 0; flex: 1 1 100%; }
+}
+
+/* Reduced-height combined text area shown in results */
+.combined-text {
+  width: 100%;
+  min-height: 120px;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  margin-top: 1rem;
+  resize: vertical;
+}
+
+.muted {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+/* Explanations list styling */
+.explanations strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+.explanations ul {
+  list-style: none; /* replaced by bullet pseudo */
+  margin-left: 0;
+  padding-left: 0;
+}
+.explanations ul li {
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 26px;
+  color: var(--text-primary);
+}
+.explanations ul li::before {
+  content: "!";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: var(--danger);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* For Fake results, slightly tint the explanations block and make the label stand out */
+.result-card-fake .explanations {
+  background: rgba(220, 38, 38, 0.03);
+  border-left: 3px solid rgba(220, 38, 38, 0.12);
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+.result-card-fake .explanations strong { color: var(--danger); }
+.result-card-fake .explanations ul li { color: #0b1220; }
+
+
+.cta-button {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .analysis-form .field-row {
+    flex-direction: column;
+  }
+}
+
+/* WebKit scrollbar styling for textarea */
+textarea::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+textarea::-webkit-scrollbar-track {
+  background: #333;
+  border-radius: 10px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+.cta-button {
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  color: white;
+  border: none;
+  padding: 0.95rem 1.75rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.cta-button:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(37,99,235,0.12);} 
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 50px rgba(0, 161, 201, 0.14);
+}
+
+.cta-button:active { transform: translateY(-1px); }
+
+
+.result-container {
+  margin: 2.5rem 0;
+  padding: 0;
+}
+
+.result-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(15,23,42,0.06);
+  animation: fadeIn 0.4s ease;
+}
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: white;
+}
+.badge-real { background: var(--success); }
+.badge-fake { background: var(--danger); }
+
+/* Probability meter */
+.prob-meter { width: 220px; height: 12px; background: #F1F5F9; border-radius: 999px; overflow: hidden; margin: 10px auto 0; border: 1px solid var(--border-color); }
+.prob-bar { height: 100%; width: var(--bar-fill, 50%); transition: width 0.5s ease; background: linear-gradient(90deg,#E2E8F0,#CBD5E1); }
+.prob-bar-fake { background: linear-gradient(90deg,#ff7a7a,var(--danger)); }
+.prob-bar-real { background: linear-gradient(90deg,#34D399,var(--success)); }
+.prob-value { font-weight: 700; font-size: 1rem; margin-top: 8px; }
+
+
+.result-inner {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.01);
+  border: 1px solid rgba(255,255,255,0.02);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.result-card-real .result-icon {
+  color: #22c55e;
+  background: rgba(34,197,94,0.06);
+  border-color: rgba(34,197,94,0.12);
+  box-shadow: 0 10px 30px rgba(34,197,94,0.04);
+}
+
+.result-card-fake .result-icon {
+  color: #ff4d4f;
+  background: rgba(255,77,79,0.06);
+  border-color: rgba(255,77,79,0.12);
+  box-shadow: 0 10px 30px rgba(255,77,79,0.04);
+}
+
+.result-card-real { border-color: rgba(34,197,94,0.14); box-shadow: 0 10px 30px rgba(34,197,94,0.03); }
+.result-card-fake { border-color: rgba(255,77,79,0.14); box-shadow: 0 10px 30px rgba(255,77,79,0.03); }
+
+.result-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem; /* toned down for cleaner look */
+  margin: 0;
+}
+
+/* Utility classes and fixes for inline-style removal */
+.result-header { display:flex; gap:10px; align-items:center; justify-content:center; }
+.prob-row { display:flex; justify-content:center; gap:12px; align-items:center; margin-top:8px; }
+.mt-8 { margin-top:8px; }
+.mt-10 { margin-top:10px; }
+.mt-6 { margin-top:6px; }
+.ml-1rem { margin-left:1rem; }
+.explanations { margin-top:10px; text-align:left; }
+.tips-card { margin-top:16px; padding:12px; border-radius:8px; border:1px solid var(--border-color); background:#F8FAFC; }
+
+/* Sidebar title */
+.sidebar-title { margin-bottom:12px; color:var(--text-primary); }
+
+.result-card-real .result-text { color: var(--success); }
+.result-card-fake .result-text { color: var(--danger); }
+
+.examples-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  margin-top: 3rem;
+}
+
+
+.example-card {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255,255,255,0.03);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.example-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(15,23,42,0.06);
+}
+
+.example-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+/* Compact styling for example content */
+.example-content {
+  white-space: pre-wrap;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px; /* slightly larger example text */
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 1rem; /* Retain some padding for readability */
+}
+
+.example-content p {
+  margin: 5px 0;
+}
+
+.example-content ul {
+  margin: 5px 0 5px 20px;
+  padding: 0;
+}
+
+.example-content li {
+  margin: 0;
+  padding: 0;
+}
+
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Accessibility: visible focus styles and improved contrast */
+:focus { outline: none; }
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(0, 201, 167, 0.20), 0 6px 20px rgba(0,0,0,0.25);
+  border-radius: 10px;
+}
+
+/* Inputs & textareas keyboard focus */
+.analysis-form input[type="text"]:focus-visible,
+.analysis-form textarea:focus-visible {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px rgba(0, 161, 201, 0.18);
+}
+
+/* Primary CTA button focus and stronger contrast */
+.cta-button:focus-visible {
+  box-shadow: 0 0 0 4px rgba(0, 161, 201, 0.25), 0 12px 30px rgba(0,161,201,0.08);
+  transform: translateY(-2px);
+}
+.cta-button { color: #ffffff; }
+
+/* Small utility class for screen-reader-only labels */
+.sr-only {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+
+@media (max-width: 900px) {
+  .layout-grid { grid-template-columns: 1fr; }
+  .right-col .sidebar { position: static; }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 2rem 1rem;
+  }
+  
+  .main-title {
+    font-size: 2rem;
+  }
+  
+  .result-text {
+    font-size: 1.2rem;
+  }
+}
+
+  
